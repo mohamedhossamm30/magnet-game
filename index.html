@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لعبة تحدي المغناطيس | معاينة صفحة هبوط</title>
+<title>لعبة تحدي المغناطيس - الدفع عند الاستلام</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -55,7 +55,9 @@
   summary{font-weight:700;font-size:14px;cursor:pointer}
   details p{font-size:13px;line-height:1.7;color:#3B465C;margin:8px 0 0}
   footer{padding:18px;font-size:11.5px;color:var(--muted);line-height:1.7;text-align:center}
-  .sticky{position:sticky;bottom:0;background:#fff;padding:10px 14px 14px;border-top:1px solid var(--line)}
+  .sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:10px 14px 14px;border-top:1px solid var(--line);transform:translateY(120%);transition:transform .25s;z-index:50}
+  .sticky.show{transform:none}
+  body{padding-bottom:76px}
 </style>
 </head>
 <body>
@@ -186,6 +188,11 @@ document.getElementById('orderForm').addEventListener('submit', function (e) {
     err.style.display = 'block'; btn.disabled = false; btn.textContent = 'أكّد الطلب';
   });
 });
+</script>
+<script>
+(function(){var s=document.querySelector('.sticky');
+function u(){if(!s)return;var y=window.scrollY||document.documentElement.scrollTop;s.classList.toggle('show',y>520);}
+window.addEventListener('scroll',u,{passive:true});u();})();
 </script>
 </body>
 </html>
